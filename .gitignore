@@ -143,3 +143,6 @@ vite.config.ts.timestamp-*
 
 # eBird dashboard widget, pulled from EvanKirsch/ebird-tracker releases by `npm run fetch:ebird`
 assets/ebird/
+
+# Cut list optimizer widget, pulled from EvanKirsch/cut-list-optimizer releases by `npm run fetch:cut-list`
+assets/cut-list/

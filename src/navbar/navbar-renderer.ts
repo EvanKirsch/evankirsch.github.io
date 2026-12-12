@@ -7,6 +7,7 @@ import { SocialsWidget } from "../widgets/socials-widget";
 import { ClosedSourceProjectWidget } from "../widgets/closed-source-project-widget";
 import { CommunityResourceWidget } from "../widgets/community-resource-widget";
 import { EbirdWidget } from "../widgets/ebird-widget";
+import { CutListWidget } from "../widgets/cut-list-widget";
 
 export class NavbarRenderer {
 
@@ -33,6 +34,7 @@ export class NavbarRenderer {
     new _Page("Closed Source Projects", "./assets/pages/csp.html", "closed-source-projects", () => { new ClosedSourceProjectWidget().renderOn("closed-source-projects"); }),
     new _Page("Community Resources", "./assets/pages/cdp.html", "community-resources", () => { new CommunityResourceWidget().renderOn("community-resources"); }),
     new _Page("eBird County Tracker", "./assets/pages/bird-nerd.html", "bird-nerd", () => { new EbirdWidget().renderOn("bird-nerd"); }),
+    new _Page("Cut List Optimizer", "./assets/pages/cut-list.html", "cut-list-optimizer", () => { new CutListWidget().renderOn("cut-list-optimizer"); }),
     new _Page("Notes", "./assets/pages/notes.html", "notes", () => { new LanguageWidget().renderOn("programming-languages"); })
   ];
 

@@ -4,7 +4,8 @@
   "description": "Desc Evan Kirsch",
   "scripts": {
     "build": "./node_modules/vite/bin/vite.js build --base './' --outDir './dist' --emptyOutDir true && cp -r ./assets/ ./dist/",
-    "fetch:ebird": "mkdir -p assets/ebird && curl -fsSL -o assets/ebird/ebird-county-dashboard.js https://github.com/EvanKirsch/ebird-tracker/releases/latest/download/ebird-county-dashboard.js && curl -fsSL -o assets/ebird/summary.json https://github.com/EvanKirsch/ebird-tracker/releases/latest/download/summary.json"
+    "fetch:ebird": "mkdir -p assets/ebird && curl -fsSL -o assets/ebird/ebird-county-dashboard.js https://github.com/EvanKirsch/ebird-tracker/releases/latest/download/ebird-county-dashboard.js && curl -fsSL -o assets/ebird/summary.json https://github.com/EvanKirsch/ebird-tracker/releases/latest/download/summary.json",
+    "fetch:cut-list": "mkdir -p assets/cut-list && curl -fsSL -o assets/cut-list/cut-list-optimizer.js https://github.com/EvanKirsch/cut-list-optimizer/releases/latest/download/cut-list-optimizer.js"
   },
   "devDependencies": {
     "@types/node": "^25.2.3",

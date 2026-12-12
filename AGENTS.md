@@ -7,6 +7,7 @@ Guidance for AI coding agents and human contributors working in this repository.
 ```bash
 npm install            # install dependencies
 npm run fetch:ebird    # download the eBird dashboard widget + data (latest EvanKirsch/ebird-tracker release) into assets/ebird/
+npm run fetch:cut-list # download the cut list optimizer widget (latest EvanKirsch/cut-list-optimizer release) into assets/cut-list/
 npm run build          # bundle TS with Vite into dist/, then copy assets/ into dist/
 npx tsc --noEmit       # type-check (Vite strips types and does not check them)
 npx http-server dist   # serve the built site locally
@@ -35,6 +36,7 @@ This is the personal portfolio SPA for [evankirsch.org](https://evankirsch.org).
   - `CommunityResourceWidget`: static links to community groups and resources.
   - `LanguageWidget`: language breakdown by bytes across public repos, using colors from `language-colors.ts`.
   - `EbirdWidget`: loads the eBird county dashboard bundle from `assets/ebird/` (fetched by `npm run fetch:ebird`) and mounts `<ebird-county-dashboard>`.
+  - `CutListWidget`: loads the cut list optimizer bundle from `assets/cut-list/` (fetched by `npm run fetch:cut-list`) and mounts `<cut-list-optimizer persist>`.
 
 **GitHub API** (`src/api/`):
 - `RequestManager` is a singleton cache keyed by request string. It keeps responses in memory and also in `localStorage` (prefix `request-cache:`, 1-hour TTL, only `{ data }` is stored).

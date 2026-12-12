@@ -140,3 +140,6 @@ vite.config.ts.timestamp-*
 
 # npmrc excluded from public repositories due to plaintext tokens
 .npmrc
+
+# eBird dashboard widget, pulled from EvanKirsch/ebird-tracker releases by `npm run fetch:ebird`
+assets/ebird/

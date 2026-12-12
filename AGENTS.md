@@ -6,6 +6,7 @@ Guidance for AI coding agents and human contributors working in this repository.
 
 ```bash
 npm install            # install dependencies
+npm run fetch:ebird    # download the eBird dashboard widget + data (latest EvanKirsch/ebird-tracker release) into assets/ebird/
 npm run build          # bundle TS with Vite into dist/, then copy assets/ into dist/
 npx tsc --noEmit       # type-check (Vite strips types and does not check them)
 npx http-server dist   # serve the built site locally

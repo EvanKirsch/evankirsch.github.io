@@ -34,6 +34,7 @@ This is the personal portfolio SPA for [evankirsch.org](https://evankirsch.org).
   - `ClosedSourceProjectWidget`: a static list with a "Closed Source" badge.
   - `CommunityResourceWidget`: static links to community groups and resources.
   - `LanguageWidget`: language breakdown by bytes across public repos, using colors from `language-colors.ts`.
+  - `EbirdWidget`: loads the eBird county dashboard bundle from `assets/ebird/` (fetched by `npm run fetch:ebird`) and mounts `<ebird-county-dashboard>`.
 
 **GitHub API** (`src/api/`):
 - `RequestManager` is a singleton cache keyed by request string. It keeps responses in memory and also in `localStorage` (prefix `request-cache:`, 1-hour TTL, only `{ data }` is stored).

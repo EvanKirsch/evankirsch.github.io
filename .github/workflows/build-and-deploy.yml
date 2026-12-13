@@ -24,6 +24,9 @@ jobs:
     permissions:
       pages: write
       id-token: write
+    environment:
+      name: evankirsch.org
+      url: https://evankirsch.org
     steps:
       - uses: actions/deploy-pages@v4
         with:

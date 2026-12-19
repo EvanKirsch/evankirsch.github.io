@@ -17,11 +17,12 @@ No test suite or linter is configured. To verify a change, run `npm run build` a
 
 This is the personal portfolio SPA for [evankirsch.org](https://evankirsch.org). It is written in TypeScript, bundled by Vite into static files, and deployed to GitHub Pages by `.github/workflows/build-and-deploy.yml` on every push to `main`.
 
-**Entry point**: `src/index.ts` calls `NavbarRenderer.renderNavbar()`, which builds the navbar and renders the page named by the current URL hash. It then calls `GithubRepoApis.preloadLanguageApis()` to fill the request cache in the background.
+**Entry point**: `src/index.ts` calls `NavbarRenderer.renderNavbar()`, which builds the navbar and renders the page named by the current URL path. It then calls `GithubRepoApis.preloadLanguageApis()` to fill the request cache in the background.
 
 **Page routing** (`src/navbar/navbar-renderer.ts`):
-- The `pages` array holds `_Page(label, file, slug, hook)` entries. `file` is an HTML fragment in `assets/pages/`, `slug` is the URL hash, and `hook` runs after the page renders.
-- On load and on every `hashchange`, `activatePageByHash` finds the page by slug (falling back to the first page) and marks its nav item active. `PageRenderer.renderPage` fetches the HTML and sets it as `#open-page`'s `innerHTML`. The hook runs after that.
+- The `pages` array holds `_Page(label, file, slug, hook)` entries. `file` is an HTML fragment in `assets/pages/`, `slug` is the URL path (`/<slug>/`; the first page is `/`), and `hook` runs after the page renders.
+- Routing uses the History API. Same-origin nav clicks call `pushState`. On load, after each click, and on every `popstate`, `activatePageByPath` finds the page by slug (falling back to the first page), normalizes the URL with `replaceState`, sets `document.title` and the canonical link, and marks the nav item active. Legacy `#slug` URLs are redirected to `/<slug>/` on load.
+- GitHub Pages has no SPA fallback, so the build copies `dist/index.html` to `dist/404.html` to make deep links load (with HTTP 404 status). The build uses `--base '/'` because relative asset paths break under `/<slug>/`, and page files are fetched by absolute path for the same reason. `PageRenderer.renderPage` fetches the HTML and sets it as `#open-page`'s `innerHTML`. The hook runs after that.
 - The navbar itself is appended to `#main-body` (see `index.html`).
 
 **Widgets** (`src/widgets/`):

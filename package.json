@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Desc Evan Kirsch",
   "scripts": {
-    "build": "./node_modules/vite/bin/vite.js build --base './' --outDir './dist' --emptyOutDir true && cp -r ./assets/ ./dist/"
+    "build": "./node_modules/vite/bin/vite.js build --base '/' --outDir './dist' --emptyOutDir true && cp -r ./assets/ ./dist/ && cp dist/index.html dist/404.html"
   },
   "devDependencies": {
     "@types/node": "^25.2.3",

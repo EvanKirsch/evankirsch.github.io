@@ -23,19 +23,19 @@ export class NavbarRenderer {
   ];
 
   private pages = [
-    new _Page("Home", "./assets/pages/home.html", "home", () => {
+    new _Page("Home", "/assets/pages/home.html", "home", () => {
       new LanguageWidget().renderOn("programming-languages"); // load this first to reduce api use
       new HeroTaglineWidget().renderOn("hero-tagline");
       new HomeSummaryWidget().renderOn("home-summary");
       new SocialsWidget().renderOn("socials");
       new OpenSourceProjectWidget().renderOn("open-source-projects");
     }),
-    new _Page("Open Source Projects", "./assets/pages/osp.html", "open-source-projects", () => { new OpenSourceProjectWidget().renderOn("open-source-projects");}),
-    new _Page("Closed Source Projects", "./assets/pages/csp.html", "closed-source-projects", () => { new ClosedSourceProjectWidget().renderOn("closed-source-projects"); }),
-    new _Page("Community Resources", "./assets/pages/cdp.html", "community-resources", () => { new CommunityResourceWidget().renderOn("community-resources"); }),
-    new _Page("eBird County Tracker", "./assets/pages/bird-nerd.html", "bird-nerd", () => { new EbirdWidget().renderOn("bird-nerd"); }),
-    new _Page("Cut List Optimizer", "./assets/pages/cut-list.html", "cut-list-optimizer", () => { new CutListWidget().renderOn("cut-list-optimizer"); }),
-    new _Page("Notes", "./assets/pages/notes.html", "notes", () => { new LanguageWidget().renderOn("programming-languages"); })
+    new _Page("Open Source Projects", "/assets/pages/osp.html", "open-source-projects", () => { new OpenSourceProjectWidget().renderOn("open-source-projects");}),
+    new _Page("Closed Source Projects", "/assets/pages/csp.html", "closed-source-projects", () => { new ClosedSourceProjectWidget().renderOn("closed-source-projects"); }),
+    new _Page("Community Resources", "/assets/pages/cdp.html", "community-resources", () => { new CommunityResourceWidget().renderOn("community-resources"); }),
+    new _Page("eBird County Tracker", "/assets/pages/bird-nerd.html", "bird-nerd", () => { new EbirdWidget().renderOn("bird-nerd"); }),
+    new _Page("Cut List Optimizer", "/assets/pages/cut-list.html", "cut-list-optimizer", () => { new CutListWidget().renderOn("cut-list-optimizer"); }),
+    new _Page("Notes", "/assets/pages/notes.html", "notes", () => { new LanguageWidget().renderOn("programming-languages"); })
   ];
 
   public renderNavbar() {
@@ -53,7 +53,23 @@ export class NavbarRenderer {
     navbarNav.appendChild(navbarNavUl);
     (<HTMLDivElement> document.getElementById("main-body")).appendChild(navbarNav);
 
-    window.addEventListener("hashchange", () => this.activatePageByHash(navbarNavUl));
+    navbarNav.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (<HTMLElement> e.target).closest("a");
+      if (a == null || a.target === "_blank" || a.origin !== window.location.origin) return;
+      e.preventDefault();
+      if (a.pathname !== window.location.pathname) history.pushState(null, "", a.pathname);
+      this.activatePageByPath(navbarNavUl);
+    });
+    window.addEventListener("popstate", () => this.activatePageByPath(navbarNavUl));
+  }
+
+  private pathFor(slug : string) : string {
+    return slug === this.pages[0]?.slug ? "/" : `/${slug}/`;
+  }
+
+  private slugFromLocation() : string {
+    return window.location.pathname.replace(/^\/+|\/+$/g, "");
   }
 
   private buildNavbarHeader() : HTMLDivElement {
@@ -63,7 +79,7 @@ export class NavbarRenderer {
 
     const navbarBrand = document.createElement("a");
     navbarBrand.innerText = "EvanKirsch.org";
-    navbarBrand.href = "#home";
+    navbarBrand.href = "/";
     navbarBrand.classList.add("navbar-brand");
     navbarHeader.appendChild(navbarBrand);
 
@@ -97,15 +113,17 @@ export class NavbarRenderer {
       }
     }
 
-    const initialSlug = window.location.hash.replace("#", "") || this.pages[0]?.slug;
-    window.location.hash = initialSlug ?? "";
-    this.activatePageByHash(navbarUl);
+    const legacySlug = window.location.hash.replace("#", "");
+    if (this.pages.some(p => p.slug === legacySlug)) {
+      history.replaceState(null, "", this.pathFor(legacySlug));
+    }
+    this.activatePageByPath(navbarUl);
 
     return navbarUl;
   }
 
-  private async activatePageByHash(navbarUl: HTMLUListElement) {
-    const slug = window.location.hash.replace("#", "");
+  private async activatePageByPath(navbarUl: HTMLUListElement) {
+    const slug = this.slugFromLocation();
     let pageIndex = this.pages.findIndex(p => p.slug === slug);
     if (pageIndex < 0) {
       pageIndex = 0;
@@ -115,6 +133,12 @@ export class NavbarRenderer {
     navbarUl.querySelectorAll("li").forEach(li => li.classList.remove("active"));
     navbarUl.querySelectorAll("li")[pageIndex]?.classList.add("active");
     if(page !== undefined) {
+      const path = this.pathFor(page.slug);
+      if (window.location.pathname !== path) {
+        history.replaceState(null, "", path + window.location.search);
+      }
+      document.title = pageIndex === 0 ? "Evan Kirsch" : `${page.label} | Evan Kirsch`;
+      document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://evankirsch.org${path}`);
       await new PageRenderer().renderPage(page.file);
       page.hook();
     }
@@ -125,7 +149,7 @@ export class NavbarRenderer {
     navbarNavLi.setAttribute("data-filepath", filepath);
     const navbarNavLiA = document.createElement("a");
     navbarNavLiA.innerText = innerText;
-    navbarNavLiA.href = `#${slug}`;
+    navbarNavLiA.href = this.pathFor(slug);
     navbarNavLi.appendChild(navbarNavLiA);
     return navbarNavLi;
   }

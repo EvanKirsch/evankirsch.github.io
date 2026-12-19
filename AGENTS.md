@@ -5,9 +5,7 @@ Guidance for AI coding agents and human contributors working in this repository.
 ## Commands
 
 ```bash
-npm install            # install dependencies
-npm run fetch:ebird    # download the eBird dashboard widget + data (latest EvanKirsch/ebird-tracker release) into assets/ebird/
-npm run fetch:cut-list # download the cut list optimizer widget (latest EvanKirsch/cut-list-optimizer release) into assets/cut-list/
+npm install            # install dependencies (widget packages come from GitHub Packages and need a token with read:packages in your user npm config)
 npm run build          # bundle TS with Vite into dist/, then copy assets/ into dist/
 npx tsc --noEmit       # type-check (Vite strips types and does not check them)
 npx http-server dist   # serve the built site locally
@@ -35,8 +33,8 @@ This is the personal portfolio SPA for [evankirsch.org](https://evankirsch.org).
   - `ClosedSourceProjectWidget`: a static list with a "Closed Source" badge.
   - `CommunityResourceWidget`: static links to community groups and resources.
   - `LanguageWidget`: language breakdown by bytes across public repos, using colors from `language-colors.ts`.
-  - `EbirdWidget`: loads the eBird county dashboard bundle from `assets/ebird/` (fetched by `npm run fetch:ebird`) and mounts `<ebird-county-dashboard>`.
-  - `CutListWidget`: loads the cut list optimizer bundle from `assets/cut-list/` (fetched by `npm run fetch:cut-list`) and mounts `<cut-list-optimizer persist>`.
+  - `EbirdWidget`: dynamically imports `@evankirsch/ebird-dashboard` (GitHub Packages) and mounts `<ebird-county-dashboard>`, whose `src` points at summary.json on ebird-tracker's master via raw.githubusercontent.com.
+  - `CutListWidget`: dynamically imports `@evankirsch/cut-list-optimizer` (GitHub Packages) and mounts `<cut-list-optimizer persist>`.
 
 **GitHub API** (`src/api/`):
 - `RequestManager` is a singleton cache keyed by request string. It keeps responses in memory and also in `localStorage` (prefix `request-cache:`, 1-hour TTL, only `{ data }` is stored).
@@ -47,3 +45,4 @@ This is the personal portfolio SPA for [evankirsch.org](https://evankirsch.org).
 1. Create the HTML fragment in `assets/pages/` with container elements that have IDs for any widgets.
 2. Add a `_Page` entry to the `pages` array in `src/navbar/navbar-renderer.ts`.
 3. For dynamic content, add a widget in `src/widgets/` that implements `WidgetInterface<T>` and mount it in the page's hook.
+4. External widgets ship as `@evankirsch/*` packages on GitHub Packages; pin them exactly, dynamically import them in the widget, and declare them in `src/widgets/widget-modules.d.ts`.

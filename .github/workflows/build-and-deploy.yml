@@ -6,14 +6,19 @@ on:
 jobs:
   build-and-package-static:
     runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      packages: read
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+          registry-url: https://npm.pkg.github.com
+          scope: '@evankirsch'
       - run: npm install
-      - run: npm run fetch:ebird
-      - run: npm run fetch:cut-list
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run build
       - uses: actions/upload-pages-artifact@v4
         with:

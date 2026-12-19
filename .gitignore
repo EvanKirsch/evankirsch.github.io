@@ -138,11 +138,4 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
-# npmrc excluded from public repositories due to plaintext tokens
-.npmrc
-
-# eBird dashboard widget, pulled from EvanKirsch/ebird-tracker releases by `npm run fetch:ebird`
-assets/ebird/
-
-# Cut list optimizer widget, pulled from EvanKirsch/cut-list-optimizer releases by `npm run fetch:cut-list`
-assets/cut-list/
+# .npmrc is committed and only maps the @evankirsch scope to GitHub Packages. Never put a token in it; tokens go in the user-level npm config.
